@@ -19,20 +19,21 @@
   <meta name="author" content="GoZ_Zhou">
   <meta name="keywords" content="">
   
-    <meta name="description" content="2025&#x2F;10&#x2F;7 如何理解策略定义的价值函数？">
+    <meta name="description" content="2025&#x2F;10&#x2F;7 如何理解策略定义的价值函数？  2025&#x2F;10&#x2F;24 prompt engineering提示工程指南 | Prompt Engineering Guide 基本概念 大语言模型设置参数  temperature  top-p：只有词元集合（tokens）中包含top_p概率质量的才会被考虑用于响应。 temperature和top-p仅">
 <meta property="og:type" content="article">
 <meta property="og:title" content="learningLLM">
-<meta property="og:url" content="http://example.com/2025/10/07/learningLLM/index.html">
+<meta property="og:url" content="https://54727zz.github.io/2025/10/07/learningLLM/index.html">
 <meta property="og:site_name" content="一只粥">
-<meta property="og:description" content="2025&#x2F;10&#x2F;7 如何理解策略定义的价值函数？">
+<meta property="og:description" content="2025&#x2F;10&#x2F;7 如何理解策略定义的价值函数？  2025&#x2F;10&#x2F;24 prompt engineering提示工程指南 | Prompt Engineering Guide 基本概念 大语言模型设置参数  temperature  top-p：只有词元集合（tokens）中包含top_p概率质量的才会被考虑用于响应。 temperature和top-p仅">
 <meta property="og:locale" content="zh_CN">
-<meta property="og:image" content="http://example.com/2025/10/07/learningLLM/RLreward.png">
+<meta property="og:image" content="https://54727zz.github.io/2025/10/07/learningLLM/RLreward.png">
+<meta property="og:image" content="https://54727zz.github.io/2025/10/07/learningLLM/CoT.png">
 <meta property="article:published_time" content="2025-10-07T06:50:46.000Z">
-<meta property="article:modified_time" content="2025-10-22T02:56:48.265Z">
+<meta property="article:modified_time" content="2025-10-24T01:43:59.912Z">
 <meta property="article:author" content="GoZ_Zhou">
 <meta property="article:tag" content="LLM">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="http://example.com/2025/10/07/learningLLM/RLreward.png">
+<meta name="twitter:image" content="https://54727zz.github.io/2025/10/07/learningLLM/RLreward.png">
   
   
   
@@ -72,13 +73,14 @@
 
   
 <link rel="stylesheet" href="/css/scroll.css">
+<link rel="stylesheet" href="/css/custom-portfolio.css">
 
 
 
   <script id="fluid-configs">
     var Fluid = window.Fluid || {};
     Fluid.ctx = Object.assign({}, Fluid.ctx)
-    var CONFIG = {"hostname":"example.com","root":"/","version":"1.9.8","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":true,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":"KtsFZtHHhA64EDR2gdhhYpKH-gzGzoHsz","app_key":"AEoLGDveZ8cHl1YoRkzJgsoV","server_url":"https://ktsfzthh.lc-cn-n1-shared.com","path":"window.location.pathname","ignore_local":true},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+    var CONFIG = {"hostname":"54727zz.github.io","root":"/","version":"1.9.8","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":true,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":"KtsFZtHHhA64EDR2gdhhYpKH-gzGzoHsz","app_key":"AEoLGDveZ8cHl1YoRkzJgsoV","server_url":"https://ktsfzthh.lc-cn-n1-shared.com","path":"window.location.pathname","ignore_local":true},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
 
     if (CONFIG.web_analytics.follow_dnt) {
       var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
@@ -147,21 +149,9 @@
           
           
             <li class="nav-item">
-              <a class="nav-link" href="/archives/" target="_self">
-                <i class="iconfont icon-archive-fill"></i>
-                <span>归档</span>
-              </a>
-            </li>
-          
-        
-          
-          
-          
-          
-            <li class="nav-item">
-              <a class="nav-link" href="/categories/" target="_self">
+              <a class="nav-link" href="/projects/" target="_self">
                 <i class="iconfont icon-category-fill"></i>
-                <span>分类</span>
+                <span>项目</span>
               </a>
             </li>
           
@@ -171,9 +161,9 @@
           
           
             <li class="nav-item">
-              <a class="nav-link" href="/tags/" target="_self">
-                <i class="iconfont icon-tags-fill"></i>
-                <span>标签</span>
+              <a class="nav-link" href="/articles/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>文章</span>
               </a>
             </li>
           
@@ -242,7 +232,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          18 字
+          428 字
         
       </span>
     
@@ -253,7 +243,7 @@
         
         
         
-          1 分钟
+          4 分钟
         
       </span>
     
@@ -307,6 +297,62 @@
                 <p>2025&#x2F;10&#x2F;7</p>
 <p>如何理解策略定义的价值函数？</p>
 <p><img src="/2025/10/07/learningLLM/RLreward.png" srcset="/img/loading.gif" lazyload alt="价值函数"></p>
+<p>2025&#x2F;10&#x2F;24</p>
+<h2 id="prompt-engineering"><a href="#prompt-engineering" class="headerlink" title="prompt engineering"></a>prompt engineering</h2><p><a target="_blank" rel="noopener" href="https://www.promptingguide.ai/zh">提示工程指南 | Prompt Engineering Guide</a></p>
+<h3 id="基本概念"><a href="#基本概念" class="headerlink" title="基本概念"></a>基本概念</h3><ol>
+<li><p>大语言模型设置参数</p>
+<ul>
+<li><p>temperature</p>
+</li>
+<li><p>top-p：只有词元集合（tokens）中包含<code>top_p</code>概率质量的才会被考虑用于响应。</p>
+<p>temperature和top-p仅调节一个即可。</p>
+</li>
+<li><p>max_length</p>
+</li>
+<li><p>frequency penalty</p>
+</li>
+<li><p>presence penalty</p>
+<p>frequency penalty和presence penalty仅调节一个即可。</p>
+</li>
+</ul>
+</li>
+<li><p>大语言模型提示</p>
+<ul>
+<li><p>zero-shot prompt</p>
+<p><code>Q: &lt;问题&gt;? A: </code></p>
+</li>
+<li><p>one-&gt;few-shot prompt</p>
+<p>&#96;Q: &lt;问题&gt;?<br>A: &lt;答案&gt;</p>
+<p>Q: &lt;问题&gt;?<br>A: &lt;答案&gt;</p>
+<p>Q: &lt;问题&gt;?<br>A: &lt;答案&gt;</p>
+<p>Q: &lt;问题&gt;?<br>A:&#96;</p>
+</li>
+<li><p>CoT prompt</p>
+<p><img src="/2025/10/07/learningLLM/CoT.png" srcset="/img/loading.gif" lazyload alt="价值函数"></p>
+</li>
+</ul>
+</li>
+<li><p>提示词要素</p>
+<p>&#96;<strong>指令</strong>：想要模型执行的特定任务或指令。</p>
+<p><strong>上下文</strong>：包含外部信息或额外的上下文信息，引导语言模型更好地响应。</p>
+<p><strong>输入数据</strong>：用户输入的内容或问题。</p>
+<p><strong>输出指示</strong>：指定输出的类型或格式。&#96;</p>
+</li>
+<li><p>通用技巧</p>
+<ul>
+<li><p>具体性</p>
+<figure class="highlight xml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><code class="hljs xml">提取以下文本中的地名。<br><br>所需格式：<br>地点：<span class="hljs-tag">&lt;<span class="hljs-name">逗号分隔的公司名称列表</span>&gt;</span><br><br>输入：“虽然这些发展对研究人员来说是令人鼓舞的，但仍有许多谜团。里斯本未知的香帕利莫德中心的神经免疫学家 Henrique Veiga-Fernandes 说：“我们经常在大脑和我们在周围看到的效果之间有一个黑匣子。”“如果我们想在治疗背景下使用它，我们实际上需要了解机制。”<br></code></pre></td></tr></table></figure>
+</li>
+<li><p>问要什么，不问不要什么</p>
+</li>
+<li><p>避免不明确</p>
+<figure class="highlight"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs">解释提示工程的概念。保持解释简短，只有几句话，不要过于描述。<br></code></pre></td></tr></table></figure>
+
+<p>改为：</p>
+<figure class="highlight subunit"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs subunit">使用 2<span class="hljs-string">-3</span> 句话向高中学生解释提示工程的概念。<br></code></pre></td></tr></table></figure></li>
+</ul>
+</li>
+</ol>
 
                 
               </div>
@@ -332,7 +378,7 @@
   <div class="license-box my-3">
     <div class="license-title">
       <div>learningLLM</div>
-      <div>http://example.com/2025/10/07/learningLLM/</div>
+      <div>https://54727zz.github.io/2025/10/07/learningLLM/</div>
     </div>
     <div class="license-meta">
       
@@ -706,6 +752,7 @@
 <script src="/js/runtime.min.js"></script>
 <script src="/js/Cherry.min.js"></script>
 <script src="/js/love.min.js"></script>
+<script src="/js/i18n-toggle.js"></script>
 
 
 
