@@ -660,111 +660,167 @@ button.jojo-polaroid {
 }
 
 /* ==========================================================================
-   Honors & Awards Banner Cards
+   Honors & Awards Expanding Accordion Rack (1:1 imranjan.cn/about reference)
    ========================================================================== */
-.jojo-awards-list {
-  display: flex;
-  flex-direction: column;
-  gap: 0.9rem;
-}
-
-.jojo-award-card {
-  position: relative;
+.jojo-awards-section {
   width: 100%;
-  text-align: left;
-  border-radius: 12px;
-  border: 1px solid var(--jojo-border);
-  padding: 1.15rem 1.35rem;
-  overflow: hidden;
-  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.jojo-award-card--placeholder {
-  background: linear-gradient(125deg, var(--jojo-surface), var(--jojo-surface-alt));
-  display: flex;
-  flex-direction: column;
-  gap: 0.55rem;
-}
-
-.jojo-award-card--has-img {
-  background-size: cover;
-  background-position: center;
-  min-height: 112px;
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  cursor: pointer;
-  color: #ffffff;
-  border-color: transparent;
-}
-
-.jojo-award-card--has-img:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--jojo-shadow);
-}
-
-.jojo-award-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, rgba(18, 22, 30, 0.86) 0%, rgba(18, 22, 30, 0.55) 65%, rgba(18, 22, 30, 0.35) 100%);
-}
-
-.jojo-award-body {
-  position: relative;
-  z-index: 1;
-}
-
-.jojo-award-year {
-  font-family: var(--jojo-mono);
-  font-size: 0.74rem;
+.jojo-awards-heading {
+  position: static;
+  font-size: clamp(1.75rem, 3.2vw, 2.55rem);
   font-weight: 700;
-  color: var(--jojo-accent);
-  letter-spacing: 0.06em;
+  letter-spacing: -0.02em;
+  margin-bottom: 1.55rem !important;
 }
 
-.jojo-award-card--has-img .jojo-award-year {
-  color: #f0c27b;
+.jojo-award-rack {
+  display: flex;
+  gap: 6px;
+  height: clamp(275px, 33vw, 375px);
+  width: 100%;
 }
 
-.jojo-award-title {
-  font-size: 1rem;
-  font-weight: 650;
-  line-height: 1.4;
-  margin-top: 0.15rem;
-}
-
-.jojo-award-org {
-  font-size: 0.85rem;
-  color: var(--jojo-muted);
-  margin-top: 0.15rem;
-}
-
-.jojo-award-card--has-img .jojo-award-org {
-  color: rgba(255, 255, 255, 0.82);
-}
-
-.jojo-award-zoom {
+.jojo-award {
+  flex: 1;
+  min-width: 0;
   position: relative;
+  overflow: hidden;
+  border-radius: 2px;
+  transition: flex 0.55s cubic-bezier(0.2, 0.78, 0.2, 1);
+}
+
+.jojo-award.is-expanded {
+  flex: 2.65;
+}
+
+.jojo-award-cover {
+  width: 100%;
+  height: 100%;
+  display: block;
+  position: relative;
+  text-align: left;
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: #1a1b19;
+  cursor: zoom-in;
+  overflow: hidden;
+}
+
+.jojo-award-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: saturate(0.5) brightness(0.72);
+  transition: filter 0.45s ease, transform 0.55s cubic-bezier(0.2, 0.78, 0.2, 1);
+}
+
+.jojo-award.is-expanded .jojo-award-cover img {
+  filter: none;
+}
+
+.jojo-award-cover::after {
+  content: "";
+  position: absolute;
+  inset: 25% 0 0;
+  background: linear-gradient(rgba(0, 0, 0, 0), rgba(16, 16, 15, 0.91));
+  pointer-events: none;
+}
+
+/* Text-only strips (for awards awaiting certificate photos) */
+.jojo-award-cover--text {
+  cursor: default;
+  background: linear-gradient(165deg, #2d323b 0%, #1c1e22 100%);
+  filter: brightness(0.84);
+  transition: filter 0.45s ease;
+}
+
+.jojo-award.is-expanded .jojo-award-cover--text {
+  filter: brightness(1);
+}
+
+.jojo-award-cover--text::before {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  border: 1px solid rgba(255, 248, 234, 0.14);
+  pointer-events: none;
+}
+
+.jojo-award-ghost-year {
+  position: absolute;
+  top: 18px;
+  left: 14px;
+  font-family: var(--jojo-mono);
+  font-size: clamp(1.35rem, 2.2vw, 2rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: rgba(242, 198, 124, 0.26);
+  pointer-events: none;
+  user-select: none;
+}
+
+.jojo-award-copy {
+  position: absolute;
+  inset: auto 12px 16px;
   z-index: 1;
-  font-size: 1.1rem;
-  color: #f0c27b;
+  pointer-events: none;
+  color: #fff8ea;
 }
 
-.jojo-award-ph-tag {
-  font-size: 0.74rem;
-  color: var(--jojo-subtle);
-  display: inline-flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.35rem;
+.jojo-award-copy time {
+  display: block;
+  font-size: 11px;
+  line-height: 1.3;
+  color: #fff8ea;
+  opacity: 0.88;
 }
 
-.jojo-award-ph-tag code {
-  font-size: 0.72rem;
-  color: var(--jojo-accent);
-  background: var(--jojo-accent-soft);
-  padding: 1px 6px;
-  border-radius: 4px;
+.jojo-award-copy strong {
+  display: block;
+  margin: 4px 0;
+  font-size: 0.94rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #fff8ea;
+}
+
+.jojo-award-copy small {
+  display: block;
+  font-size: 11px;
+  line-height: 1.35;
+  color: rgba(255, 248, 234, 0.84);
+}
+
+/* Secondary certificate thumbnail (top-right corner, matching imranjan.cn/about) */
+.jojo-second-print {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  z-index: 3;
+  width: 44px;
+  padding: 0;
+  margin: 0;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  border-radius: 2px;
+  background: #ffffff;
+  cursor: zoom-in;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.48);
+  overflow: hidden;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.jojo-second-print:hover {
+  transform: scale(1.14);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.6);
+}
+
+.jojo-second-print img {
+  width: 100%;
+  height: auto;
+  display: block;
 }
 
 /* ==========================================================================
@@ -1258,6 +1314,28 @@ button.jojo-proj-media {
   .jojo-edu-detail {
     grid-template-columns: 1fr;
     gap: 0.15rem;
+  }
+}
+
+@media (max-width: 680px) {
+  .jojo-award-rack {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .jojo-award {
+    flex: none;
+    height: 98px;
+    transition: height 0.45s cubic-bezier(0.2, 0.78, 0.2, 1);
+  }
+
+  .jojo-award.is-expanded {
+    flex: none;
+    height: 210px;
+  }
+
+  .jojo-award-copy {
+    inset: auto 14px 10px;
   }
 }
 

@@ -269,10 +269,32 @@
     runFilter('all', '__all__');
   }
 
+  function bindAwardRack() {
+    var racks = document.querySelectorAll('.jojo-award-rack');
+    racks.forEach(function (rack) {
+      var cards = rack.querySelectorAll('.jojo-award');
+      if (!cards.length) return;
+      function activate(target) {
+        cards.forEach(function (c) {
+          c.classList.toggle('is-expanded', c === target);
+        });
+      }
+      cards.forEach(function (card) {
+        card.addEventListener('mouseenter', function () {
+          activate(card);
+        });
+        card.addEventListener('focusin', function () {
+          activate(card);
+        });
+      });
+    });
+  }
+
   function init() {
     mountLangToggle();
     bindCopyAndToast();
     bindLightbox();
+    bindAwardRack();
     bindArticlesFilter();
     applyLanguage(currentLang);
   }
