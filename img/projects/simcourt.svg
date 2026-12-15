@@ -1,0 +1,177 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" role="img" aria-label="SimCourt Evidence-Graph Legal Reasoning and Multi-Agent Courtroom Architecture">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#171e29" />
+      <stop offset="55%" stop-color="#1e2736" />
+      <stop offset="100%" stop-color="#25242b" />
+    </linearGradient>
+    <radialGradient id="amberGlow" cx="24%" cy="76%" r="48%">
+      <stop offset="0%" stop-color="#dfb06a" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#dfb06a" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="blueGlow" cx="80%" cy="28%" r="46%">
+      <stop offset="0%" stop-color="#6fa8dc" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#6fa8dc" stop-opacity="0" />
+    </radialGradient>
+    <pattern id="dotGrid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#ffffff" fill-opacity="0.065" />
+    </pattern>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#dfb06a" />
+    </marker>
+    <marker id="arrowSoft" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#9fb2c9" />
+    </marker>
+    <marker id="arrowMint" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#6cc4a1" />
+    </marker>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="1600" height="1000" fill="url(#bgGrad)" />
+  <rect width="1600" height="1000" fill="url(#amberGlow)" />
+  <rect width="1600" height="1000" fill="url(#blueGlow)" />
+  <rect width="1600" height="1000" fill="url(#dotGrid)" />
+
+  <!-- Top Header Strip -->
+  <g font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+    <rect x="56" y="54" width="388" height="44" rx="22" fill="#dfb06a" fill-opacity="0.14" stroke="#dfb06a" stroke-opacity="0.45" stroke-width="1.5" />
+    <circle cx="84" cy="76" r="5" fill="#dfb06a" />
+    <text x="102" y="83" fill="#f3d299" font-size="19" font-weight="700" letter-spacing="1.8">SIMCOURT · ARCHITECTURE</text>
+    <text x="1544" y="83" text-anchor="end" fill="#94a3b8" font-size="18" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" letter-spacing="1">4 NODES · 5 RELATIONS · 5 AGENTS</text>
+  </g>
+
+  <!-- ==================== LEFT PANEL: EVIDENCE GRAPH ==================== -->
+  <g font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+    <rect x="56" y="132" width="690" height="812" rx="22" fill="#ffffff" fill-opacity="0.035" stroke="#ffffff" stroke-opacity="0.11" stroke-width="1.5" />
+    <text x="90" y="184" fill="#dfb06a" font-size="16" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" letter-spacing="1.6">01 · EMPIRICAL LEGAL REASONING</text>
+    <text x="90" y="224" fill="#f4f1ea" font-size="30" font-weight="750">Heterogeneous Evidence Graph</text>
+    <text x="90" y="256" fill="#9aa7b8" font-size="18">Structured extraction from criminal case dossiers</text>
+
+    <!-- Edges -->
+    <line x1="306" y1="364" x2="478" y2="364" stroke="#9fb2c9" stroke-width="2.4" marker-end="url(#arrowSoft)" />
+    <rect x="330" y="328" width="124" height="28" rx="14" fill="#1e2736" stroke="#9fb2c9" stroke-opacity="0.45" stroke-width="1.2" />
+    <text x="392" y="347" text-anchor="middle" fill="#cbd5e1" font-size="14" font-family="ui-monospace, monospace">P–L · Basis</text>
+
+    <line x1="176" y1="402" x2="176" y2="710" stroke="#e08e9d" stroke-opacity="0.85" stroke-width="2.4" stroke-dasharray="6 5" marker-end="url(#arrowSoft)" />
+    <rect x="92" y="542" width="168" height="32" rx="16" fill="#1b2330" stroke="#e08e9d" stroke-opacity="0.55" stroke-width="1.2" />
+    <text x="176" y="563" text-anchor="middle" fill="#f3b8c3" font-size="14" font-family="ui-monospace, monospace">P–E · Admissibility</text>
+
+    <path d="M 278 716 Q 318 656 356 602" fill="none" stroke="#dfb06a" stroke-width="2.8" marker-end="url(#arrowAmber)" />
+    <rect x="272" y="646" width="128" height="30" rx="15" fill="#1e2736" stroke="#dfb06a" stroke-opacity="0.6" stroke-width="1.2" />
+    <text x="336" y="666" text-anchor="middle" fill="#f3d299" font-size="14" font-family="ui-monospace, monospace">E–F · Proof</text>
+
+    <line x1="454" y1="558" x2="520" y2="558" stroke="#7db3e0" stroke-width="2.6" marker-start="url(#arrowSoft)" marker-end="url(#arrowSoft)" />
+    <rect x="448" y="516" width="78" height="28" rx="14" fill="#1e2736" stroke="#7db3e0" stroke-opacity="0.55" stroke-width="1.2" />
+    <text x="487" y="535" text-anchor="middle" fill="#a8d1f2" font-size="14" font-family="ui-monospace, monospace">F–F</text>
+
+    <line x1="604" y1="518" x2="604" y2="406" stroke="#6cc4a1" stroke-width="2.8" marker-end="url(#arrowMint)" />
+    <rect x="524" y="446" width="160" height="30" rx="15" fill="#1e2736" stroke="#6cc4a1" stroke-opacity="0.6" stroke-width="1.2" />
+    <text x="604" y="466" text-anchor="middle" fill="#9de0c5" font-size="14" font-family="ui-monospace, monospace">F–L · Elements</text>
+
+    <!-- Nodes -->
+    <g>
+      <rect x="116" y="326" width="190" height="76" rx="14" fill="#2c232d" stroke="#e08e9d" stroke-width="2" />
+      <text x="211" y="357" text-anchor="middle" fill="#f5bcc7" font-size="14" font-weight="700" font-family="ui-monospace, monospace">PROCEDURE NODE</text>
+      <text x="211" y="384" text-anchor="middle" fill="#f8fafc" font-size="19" font-weight="650">Trial Stage (P)</text>
+    </g>
+
+    <g>
+      <rect x="486" y="326" width="224" height="76" rx="14" fill="#1b2d2b" stroke="#6cc4a1" stroke-width="2" />
+      <text x="598" y="357" text-anchor="middle" fill="#9de0c5" font-size="14" font-weight="700" font-family="ui-monospace, monospace">LAW NODE</text>
+      <text x="598" y="384" text-anchor="middle" fill="#f8fafc" font-size="19" font-weight="650">Statutory Element (L)</text>
+    </g>
+
+    <g>
+      <rect x="292" y="520" width="156" height="76" rx="14" fill="#1c2a3a" stroke="#7db3e0" stroke-width="2" />
+      <text x="370" y="551" text-anchor="middle" fill="#a8d1f2" font-size="14" font-weight="700" font-family="ui-monospace, monospace">FACT NODE</text>
+      <text x="370" y="578" text-anchor="middle" fill="#f8fafc" font-size="19" font-weight="650">Fact F₁</text>
+    </g>
+
+    <g>
+      <rect x="528" y="520" width="156" height="76" rx="14" fill="#1c2a3a" stroke="#7db3e0" stroke-width="2" />
+      <text x="606" y="551" text-anchor="middle" fill="#a8d1f2" font-size="14" font-weight="700" font-family="ui-monospace, monospace">FACT NODE</text>
+      <text x="606" y="578" text-anchor="middle" fill="#f8fafc" font-size="19" font-weight="650">Fact F₂</text>
+    </g>
+
+    <g>
+      <rect x="116" y="718" width="232" height="78" rx="14" fill="#30281d" stroke="#dfb06a" stroke-width="2.2" />
+      <text x="232" y="750" text-anchor="middle" fill="#f3d299" font-size="14" font-weight="700" font-family="ui-monospace, monospace">EVIDENCE NODE</text>
+      <text x="232" y="778" text-anchor="middle" fill="#fff8ea" font-size="19" font-weight="650">Verified Evidence (E)</text>
+    </g>
+
+    <rect x="386" y="724" width="324" height="68" rx="14" fill="#ffffff" fill-opacity="0.04" stroke="#ffffff" stroke-opacity="0.12" />
+    <text x="410" y="753" fill="#dfb06a" font-size="14" font-weight="700" font-family="ui-monospace, monospace">CITATION-GROUNDED</text>
+    <text x="410" y="777" fill="#cbd5e1" font-size="16">Every claim traced to E → F → L</text>
+
+    <line x1="90" y1="846" x2="712" y2="846" stroke="#ffffff" stroke-opacity="0.1" />
+    <g font-size="16" fill="#cbd5e1">
+      <circle cx="102" cy="892" r="6" fill="#dfb06a" /><text x="118" y="898">Evidence</text>
+      <circle cx="248" cy="892" r="6" fill="#7db3e0" /><text x="264" y="898">Fact</text>
+      <circle cx="358" cy="892" r="6" fill="#6cc4a1" /><text x="374" y="898">Law</text>
+      <circle cx="468" cy="892" r="6" fill="#e08e9d" /><text x="484" y="898">Procedure</text>
+    </g>
+  </g>
+
+  <!-- ==================== CENTER BRIDGE ARROW ==================== -->
+  <g>
+    <line x1="758" y1="538" x2="836" y2="538" stroke="#dfb06a" stroke-width="4" marker-end="url(#arrowAmber)" />
+    <rect x="760" y="486" width="80" height="32" rx="16" fill="#dfb06a" fill-opacity="0.18" stroke="#dfb06a" stroke-opacity="0.55" />
+    <text x="800" y="507" text-anchor="middle" fill="#f3d299" font-size="13" font-weight="700" font-family="ui-monospace, monospace">GROUND</text>
+  </g>
+
+  <!-- ==================== RIGHT PANEL: MULTI-AGENT COURTROOM ==================== -->
+  <g font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+    <rect x="854" y="132" width="690" height="812" rx="22" fill="#ffffff" fill-opacity="0.035" stroke="#ffffff" stroke-opacity="0.11" stroke-width="1.5" />
+    <text x="888" y="184" fill="#7db3e0" font-size="16" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" letter-spacing="1.6">02 · MULTI-AGENT SIMULATION</text>
+    <text x="888" y="224" fill="#f4f1ea" font-size="30" font-weight="750">Adversarial Courtroom &amp; Verdict</text>
+    <text x="888" y="256" fill="#9aa7b8" font-size="18">Plan–Execute–Reflect loop across 5 Chinese trial stages</text>
+
+    <!-- Judge Agent -->
+    <rect x="1024" y="284" width="350" height="88" rx="16" fill="#233044" stroke="#dfb06a" stroke-width="2" />
+    <text x="1199" y="319" text-anchor="middle" fill="#fff8ea" font-size="22" font-weight="750">Judge Agent</text>
+    <text x="1199" y="349" text-anchor="middle" fill="#dfb06a" font-size="15" font-family="ui-monospace, monospace">Plan · Execute · Reflect · Statute RAG</text>
+
+    <line x1="1036" y1="418" x2="1126" y2="376" stroke="#9fb2c9" stroke-width="2.2" marker-end="url(#arrowSoft)" />
+    <line x1="1362" y1="418" x2="1272" y2="376" stroke="#9fb2c9" stroke-width="2.2" marker-end="url(#arrowSoft)" />
+
+    <!-- Prosecutor -->
+    <rect x="888" y="422" width="292" height="110" rx="16" fill="#ffffff" fill-opacity="0.05" stroke="#7db3e0" stroke-opacity="0.65" stroke-width="1.8" />
+    <text x="912" y="458" fill="#a8d1f2" font-size="20" font-weight="700">Prosecutor</text>
+    <text x="912" y="487" fill="#cbd5e1" font-size="16">Element Satisfaction Brief</text>
+    <text x="912" y="512" fill="#94a3b8" font-size="14" font-family="ui-monospace, monospace">Evidence-Cited Arguments</text>
+
+    <line x1="1186" y1="477" x2="1212" y2="477" stroke="#dfb06a" stroke-width="2.4" />
+    <text x="1199" y="466" text-anchor="middle" fill="#dfb06a" font-size="14" font-weight="700">VS</text>
+
+    <!-- Defense Attorney -->
+    <rect x="1218" y="422" width="292" height="110" rx="16" fill="#ffffff" fill-opacity="0.05" stroke="#6cc4a1" stroke-opacity="0.65" stroke-width="1.8" />
+    <text x="1242" y="458" fill="#9de0c5" font-size="20" font-weight="700">Defense Attorney</text>
+    <text x="1242" y="487" fill="#cbd5e1" font-size="16">Reasonable Doubt Brief</text>
+    <text x="1242" y="512" fill="#94a3b8" font-size="14" font-family="ui-monospace, monospace">Adversarial Strategy</text>
+
+    <rect x="888" y="558" width="622" height="58" rx="12" fill="#ffffff" fill-opacity="0.04" stroke="#ffffff" stroke-opacity="0.1" />
+    <text x="1199" y="593" text-anchor="middle" fill="#cbd5e1" font-size="16" font-family="ui-monospace, monospace">Defendant Agent  ·  Clerk Agent  ·  Hallucination Verification ✓</text>
+
+    <line x1="1199" y1="622" x2="1199" y2="664" stroke="#dfb06a" stroke-width="2.8" marker-end="url(#arrowAmber)" />
+
+    <!-- Benchmark Metrics -->
+    <rect x="888" y="672" width="622" height="238" rx="18" fill="#131923" fill-opacity="0.72" stroke="#dfb06a" stroke-opacity="0.35" stroke-width="1.5" />
+    <text x="916" y="712" fill="#dfb06a" font-size="15" font-weight="700" font-family="ui-monospace, monospace" letter-spacing="1.4">LEGAL JUDGMENT PREDICTION · REAL TRIALS</text>
+
+    <rect x="914" y="734" width="180" height="150" rx="14" fill="#ffffff" fill-opacity="0.045" stroke="#ffffff" stroke-opacity="0.1" />
+    <text x="1004" y="802" text-anchor="middle" fill="#f3d299" font-size="44" font-weight="800" font-family="ui-monospace, monospace">88%</text>
+    <text x="1004" y="838" text-anchor="middle" fill="#f4f1ea" font-size="18" font-weight="650">Sentence</text>
+    <text x="1004" y="863" text-anchor="middle" fill="#94a3b8" font-size="14">Prediction Acc.</text>
+
+    <rect x="1109" y="734" width="180" height="150" rx="14" fill="#ffffff" fill-opacity="0.045" stroke="#ffffff" stroke-opacity="0.1" />
+    <text x="1199" y="802" text-anchor="middle" fill="#a8d1f2" font-size="44" font-weight="800" font-family="ui-monospace, monospace">73%</text>
+    <text x="1199" y="838" text-anchor="middle" fill="#f4f1ea" font-size="18" font-weight="650">Probation</text>
+    <text x="1199" y="863" text-anchor="middle" fill="#94a3b8" font-size="14">Prediction Acc.</text>
+
+    <rect x="1304" y="734" width="180" height="150" rx="14" fill="#ffffff" fill-opacity="0.045" stroke="#ffffff" stroke-opacity="0.1" />
+    <text x="1394" y="802" text-anchor="middle" fill="#9de0c5" font-size="42" font-weight="800" font-family="ui-monospace, monospace">83.5%</text>
+    <text x="1394" y="838" text-anchor="middle" fill="#f4f1ea" font-size="18" font-weight="650">Fine</text>
+    <text x="1394" y="863" text-anchor="middle" fill="#94a3b8" font-size="14">Prediction Acc.</text>
+  </g>
+</svg>

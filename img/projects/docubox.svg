@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" role="img" aria-label="DocuBox AI Office Document Processing Architecture">
+  <defs>
+    <linearGradient id="dbBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#15202e" />
+      <stop offset="55%" stop-color="#1d2c3f" />
+      <stop offset="100%" stop-color="#222a38" />
+    </linearGradient>
+    <radialGradient id="dbGlow1" cx="22%" cy="30%" r="48%">
+      <stop offset="0%" stop-color="#6fa8dc" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#6fa8dc" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="dbGlow2" cx="80%" cy="74%" r="45%">
+      <stop offset="0%" stop-color="#dfb06a" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#dfb06a" stop-opacity="0" />
+    </radialGradient>
+    <pattern id="dbGrid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#ffffff" fill-opacity="0.065" />
+    </pattern>
+    <marker id="dbArrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#7db3e0" />
+    </marker>
+    <marker id="dbArrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#dfb06a" />
+    </marker>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#dbBg)" />
+  <rect width="1600" height="1000" fill="url(#dbGlow1)" />
+  <rect width="1600" height="1000" fill="url(#dbGlow2)" />
+  <rect width="1600" height="1000" fill="url(#dbGrid)" />
+
+  <g font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+    <rect x="56" y="54" width="380" height="44" rx="22" fill="#7db3e0" fill-opacity="0.15" stroke="#7db3e0" stroke-opacity="0.48" stroke-width="1.5" />
+    <circle cx="84" cy="76" r="5" fill="#7db3e0" />
+    <text x="102" y="83" fill="#b7daf5" font-size="19" font-weight="700" letter-spacing="1.6">DOCUBOX · AI WORKFLOW</text>
+    <text x="1544" y="83" text-anchor="end" fill="#94a3b8" font-size="18" font-family="ui-monospace, monospace" letter-spacing="1">PYTORCH · PADDLEOCR · FLASK · DEEPSEEK</text>
+
+    <!-- Col 1: Multi-Format Ingestion -->
+    <rect x="56" y="136" width="396" height="804" rx="22" fill="#ffffff" fill-opacity="0.035" stroke="#ffffff" stroke-opacity="0.11" stroke-width="1.5" />
+    <text x="88" y="188" fill="#7db3e0" font-size="15" font-weight="700" font-family="ui-monospace, monospace" letter-spacing="1.4">01 · INGESTION</text>
+    <text x="88" y="226" fill="#f4f1ea" font-size="28" font-weight="750">Multi-Modal Input</text>
+
+    <rect x="88" y="270" width="332" height="92" rx="14" fill="#ffffff" fill-opacity="0.05" stroke="#7db3e0" stroke-opacity="0.4" />
+    <text x="114" y="308" fill="#b7daf5" font-size="20" font-weight="700">PDF &amp; Word Docs</text>
+    <text x="114" y="338" fill="#9aa7b8" font-size="16" font-family="ui-monospace, monospace">PyPDF2 · python-docx · TXT</text>
+
+    <rect x="88" y="388" width="332" height="92" rx="14" fill="#ffffff" fill-opacity="0.05" stroke="#7db3e0" stroke-opacity="0.4" />
+    <text x="114" y="426" fill="#b7daf5" font-size="20" font-weight="700">Scanned Images</text>
+    <text x="114" y="456" fill="#9aa7b8" font-size="16" font-family="ui-monospace, monospace">PNG · JPG · BMP · Angle Cls</text>
+
+    <line x1="254" y1="490" x2="254" y2="546" stroke="#7db3e0" stroke-width="2.6" marker-end="url(#dbArrowBlue)" />
+
+    <rect x="88" y="556" width="332" height="148" rx="16" fill="#1c2f44" stroke="#7db3e0" stroke-width="2" />
+    <text x="114" y="596" fill="#7db3e0" font-size="14" font-weight="700" font-family="ui-monospace, monospace">EXTRACTION ENGINE</text>
+    <text x="114" y="632" fill="#ffffff" font-size="22" font-weight="750">PaddleOCR + Parser</text>
+    <text x="114" y="664" fill="#cbd5e1" font-size="16">Bilingual ZH/EN recognition</text>
+    <text x="114" y="688" fill="#94a3b8" font-size="14" font-family="ui-monospace, monospace">Auto GPU → CPU fallback</text>
+
+    <rect x="88" y="742" width="332" height="162" rx="16" fill="#131b26" fill-opacity="0.65" stroke="#ffffff" stroke-opacity="0.1" />
+    <text x="114" y="782" fill="#dfb06a" font-size="14" font-weight="700" font-family="ui-monospace, monospace">CORPUS &amp; TOKENIZER</text>
+    <text x="114" y="818" fill="#f4f1ea" font-size="18" font-weight="650">WMT2014 + Tatoeba</text>
+    <text x="114" y="848" fill="#9aa7b8" font-size="16">SentencePiece subword vocab</text>
+    <text x="114" y="876" fill="#9aa7b8" font-size="16">Traditional → Simplified norm</text>
+
+    <!-- Arrow 1->2 -->
+    <line x1="464" y1="538" x2="526" y2="538" stroke="#7db3e0" stroke-width="3.6" marker-end="url(#dbArrowBlue)" />
+
+    <!-- Col 2: Dual AI Processing Core -->
+    <rect x="536" y="136" width="528" height="804" rx="22" fill="#ffffff" fill-opacity="0.04" stroke="#7db3e0" stroke-opacity="0.32" stroke-width="1.6" />
+    <text x="568" y="188" fill="#dfb06a" font-size="15" font-weight="700" font-family="ui-monospace, monospace" letter-spacing="1.4">02 · DUAL AI CORE</text>
+    <text x="568" y="226" fill="#f4f1ea" font-size="28" font-weight="750">Translation &amp; Polishing</text>
+
+    <rect x="568" y="268" width="464" height="304" rx="18" fill="#1a2638" stroke="#dfb06a" stroke-width="2" />
+    <text x="596" y="306" fill="#dfb06a" font-size="14" font-weight="700" font-family="ui-monospace, monospace">CUSTOM PYTORCH MODEL</text>
+    <text x="596" y="344" fill="#fff8ea" font-size="24" font-weight="750">Bilingual Transformer NMT</text>
+    <text x="596" y="376" fill="#cbd5e1" font-size="16">From-scratch Encoder–Decoder Multi-Head Attention</text>
+
+    <rect x="596" y="402" width="194" height="58" rx="10" fill="#ffffff" fill-opacity="0.06" stroke="#7db3e0" stroke-opacity="0.45" />
+    <text x="693" y="437" text-anchor="middle" fill="#b7daf5" font-size="16" font-weight="650">EN → ZH Model</text>
+    <rect x="810" y="402" width="194" height="58" rx="10" fill="#ffffff" fill-opacity="0.06" stroke="#6cc4a1" stroke-opacity="0.45" />
+    <text x="907" y="437" text-anchor="middle" fill="#9de0c5" font-size="16" font-weight="650">ZH → EN Model</text>
+
+    <rect x="596" y="482" width="408" height="66" rx="12" fill="#dfb06a" fill-opacity="0.14" stroke="#dfb06a" stroke-opacity="0.5" />
+    <text x="622" y="523" fill="#f3d299" font-size="26" font-weight="800" font-family="ui-monospace, monospace">BLEU 26.86</text>
+    <text x="980" y="521" text-anchor="end" fill="#e2e8f0" font-size="16">100-Epoch Trained</text>
+
+    <rect x="568" y="604" width="464" height="300" rx="18" fill="#1a2c35" stroke="#6cc4a1" stroke-opacity="0.7" stroke-width="1.8" />
+    <text x="596" y="644" fill="#6cc4a1" font-size="14" font-weight="700" font-family="ui-monospace, monospace">LLM REFINEMENT ENGINE</text>
+    <text x="596" y="682" fill="#f4f1ea" font-size="24" font-weight="750">DeepSeek Document Polisher</text>
+    <text x="596" y="716" fill="#cbd5e1" font-size="16">Domain-tuned prompts for official &amp; office writing</text>
+
+    <rect x="596" y="746" width="408" height="54" rx="10" fill="#ffffff" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.12" />
+    <text x="620" y="779" fill="#cbd5e1" font-size="16">✓ Clarity, Formality &amp; Tone Refinement</text>
+    <rect x="596" y="816" width="408" height="54" rx="10" fill="#ffffff" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.12" />
+    <text x="620" y="849" fill="#cbd5e1" font-size="16">✓ Hybrid LLM + Custom NMT Translation</text>
+
+    <!-- Arrow 2->3 -->
+    <line x1="1076" y1="538" x2="1138" y2="538" stroke="#dfb06a" stroke-width="3.6" marker-end="url(#dbArrowAmber)" />
+
+    <!-- Col 3: Delivery & Award -->
+    <rect x="1148" y="136" width="396" height="804" rx="22" fill="#ffffff" fill-opacity="0.035" stroke="#ffffff" stroke-opacity="0.11" stroke-width="1.5" />
+    <text x="1180" y="188" fill="#6cc4a1" font-size="15" font-weight="700" font-family="ui-monospace, monospace" letter-spacing="1.4">03 · COLLABORATION</text>
+    <text x="1180" y="226" fill="#f4f1ea" font-size="28" font-weight="750">Export &amp; Web App</text>
+
+    <rect x="1180" y="270" width="332" height="176" rx="16" fill="#ffffff" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.14" />
+    <text x="1206" y="310" fill="#b7daf5" font-size="19" font-weight="700">Cross-Platform Web UI</text>
+    <text x="1206" y="344" fill="#cbd5e1" font-size="16">• Flask REST backend</text>
+    <text x="1206" y="376" fill="#cbd5e1" font-size="16">• Custom prompt library</text>
+    <text x="1206" y="408" fill="#cbd5e1" font-size="16">• Real-time preview &amp; diff</text>
+
+    <rect x="1180" y="476" width="332" height="176" rx="16" fill="#ffffff" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.14" />
+    <text x="1206" y="516" fill="#9de0c5" font-size="19" font-weight="700">Automated Export</text>
+    <text x="1206" y="550" fill="#cbd5e1" font-size="16">• ReportLab CJK PDF</text>
+    <text x="1206" y="582" fill="#cbd5e1" font-size="16">• python-docx generation</text>
+    <text x="1206" y="614" fill="#cbd5e1" font-size="16">• Ready-to-share downloads</text>
+
+    <rect x="1180" y="688" width="332" height="216" rx="18" fill="#2c241b" stroke="#dfb06a" stroke-opacity="0.55" stroke-width="1.6" />
+    <text x="1206" y="734" fill="#dfb06a" font-size="14" font-weight="700" font-family="ui-monospace, monospace">RECOGNITION · 2025</text>
+    <text x="1206" y="782" fill="#fff8ea" font-size="28" font-weight="800">Merit Award</text>
+    <text x="1206" y="818" fill="#cbd5e1" font-size="16">17th Shanghai Collegiate</text>
+    <text x="1206" y="846" fill="#cbd5e1" font-size="16">Computer Application Comp.</text>
+    <text x="1206" y="882" fill="#dfb06a" font-size="14" font-family="ui-monospace, monospace">Team Lead · ECUPL</text>
+  </g>
+</svg>

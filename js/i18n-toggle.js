@@ -269,6 +269,57 @@
     runFilter('all', '__all__');
   }
 
+  function bindVideoModal() {
+    var modal = null;
+    function ensureVideoModal() {
+      if (modal) return modal;
+      modal = document.createElement('div');
+      modal.className = 'jojo-lightbox jojo-video-modal';
+      modal.innerHTML =
+        '<button type="button" class="jojo-lightbox-close" aria-label="Close">×</button>' +
+        '<div class="jojo-video-frame"><video controls playsinline preload="metadata"></video></div>' +
+        '<div class="jojo-lightbox-cap"></div>';
+      document.body.appendChild(modal);
+
+      function closeVideo() {
+        var v = modal.querySelector('video');
+        if (v) {
+          v.pause();
+          v.removeAttribute('src');
+          v.load();
+        }
+        modal.classList.remove('is-open');
+      }
+
+      modal.addEventListener('click', function (e) {
+        if (e.target === modal || e.target.classList.contains('jojo-lightbox-close')) {
+          closeVideo();
+        }
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && modal.classList.contains('is-open')) {
+          closeVideo();
+        }
+      });
+      return modal;
+    }
+
+    document.addEventListener('click', function (e) {
+      var trigger = e.target.closest('.jojo-video-trigger');
+      if (!trigger) return;
+      var src = trigger.getAttribute('data-video');
+      if (!src) return;
+      var m = ensureVideoModal();
+      var v = m.querySelector('video');
+      v.src = src;
+      var cap = trigger.getAttribute('data-caption-' + currentLang) || trigger.getAttribute('data-caption-en') || '';
+      m.querySelector('.jojo-lightbox-cap').textContent = cap;
+      m.classList.add('is-open');
+      v.play().catch(function () {});
+    });
+  }
+
   function bindAwardRack() {
     var racks = document.querySelectorAll('.jojo-award-rack');
     racks.forEach(function (rack) {
@@ -294,6 +345,7 @@
     mountLangToggle();
     bindCopyAndToast();
     bindLightbox();
+    bindVideoModal();
     bindAwardRack();
     bindArticlesFilter();
     applyLanguage(currentLang);
