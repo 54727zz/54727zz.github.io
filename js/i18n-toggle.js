@@ -103,6 +103,33 @@
     }
   }
 
+  function escapeHtmlInline(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function renderInlineLinks(str) {
+    var raw = String(str == null ? '' : str);
+    var regex = /\[([^\]]+)\]\((https?:\/\/[^\s)]+|\/[^\s)]*)\)/g;
+    var out = '';
+    var lastIdx = 0;
+    var m;
+    while ((m = regex.exec(raw)) !== null) {
+      out += escapeHtmlInline(raw.slice(lastIdx, m.index));
+      var label = escapeHtmlInline(m[1]);
+      var url = escapeHtmlInline(m[2]);
+      var extra = /^https?:\/\//.test(m[2]) ? ' target="_blank" rel="noopener noreferrer"' : '';
+      out += '<a class="jojo-inline-link" href="' + url + '"' + extra + '>' + label + '</a>';
+      lastIdx = regex.lastIndex;
+    }
+    out += escapeHtmlInline(raw.slice(lastIdx));
+    return out;
+  }
+
   function applyLanguage(lang) {
     currentLang = lang === 'zh' ? 'zh' : 'en';
     document.documentElement.setAttribute('data-jojo-lang', currentLang);
@@ -116,7 +143,11 @@
     nodes.forEach(function (el) {
       var text = el.getAttribute('data-' + currentLang);
       if (text != null && text !== '') {
-        el.textContent = text;
+        if (text.indexOf('](') !== -1) {
+          el.innerHTML = renderInlineLinks(text);
+        } else {
+          el.textContent = text;
+        }
       }
     });
 

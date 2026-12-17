@@ -84,6 +84,20 @@
   color: inherit;
 }
 
+.jojo-inline-link {
+  color: var(--jojo-accent) !important;
+  font-weight: 600;
+  text-decoration: none !important;
+  border-bottom: 1px solid rgba(179, 120, 41, 0.45);
+  padding-bottom: 1px;
+  transition: border-color 0.18s ease, opacity 0.18s ease;
+}
+
+.jojo-inline-link:hover {
+  border-bottom-color: var(--jojo-accent);
+  opacity: 0.85;
+}
+
 .jojo-divider {
   border: 0;
   border-top: 1px solid var(--jojo-border);
