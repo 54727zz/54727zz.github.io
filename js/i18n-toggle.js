@@ -5,12 +5,15 @@
   'use strict';
 
   var STORAGE_KEY = 'jojo_site_lang';
+  var BRAND_TEXT = { en: 'Jojo', zh: '一只粥' };
+  var BANNER_TEXT = { en: "Jojo's Blog", zh: '一只粥的blog' };
   var NAV_MAP = {
     '/': { en: 'Home', zh: '首页' },
     '/projects/': { en: 'Projects', zh: '项目' },
     '/articles/': { en: 'Writing', zh: '文章' },
     '/about/': { en: 'About', zh: '关于' }
   };
+  var activeTyped = null;
 
   function normalizePath(href) {
     if (!href) return '/';
@@ -62,6 +65,11 @@
   }
 
   function updateNavbar(lang) {
+    var brandStrong = document.querySelector('#navbar .navbar-brand strong');
+    if (brandStrong) {
+      brandStrong.textContent = BRAND_TEXT[lang] || BRAND_TEXT.en;
+    }
+
     var currentPath = normalizePath(window.location.pathname);
     var links = document.querySelectorAll('#navbarSupportedContent .navbar-nav .nav-link');
     links.forEach(function (link) {
@@ -130,6 +138,44 @@
     return out;
   }
 
+  function updateBannerSubtitle(lang) {
+    var subtitle = document.getElementById('subtitle');
+    if (!subtitle) return;
+    var origText = subtitle.getAttribute('data-typed-text') || '';
+    var isSiteBanner = origText === BANNER_TEXT.zh || origText === BANNER_TEXT.en || subtitle.getAttribute('data-jojo-banner') === '1';
+    if (!isSiteBanner) return;
+
+    var targetText = BANNER_TEXT[lang] || BANNER_TEXT.en;
+    if (activeTyped && typeof activeTyped.destroy === 'function') {
+      try { activeTyped.destroy(); } catch (e) {}
+      activeTyped = null;
+    }
+
+    // Replace node once to cleanly detach Fluid's initial Typed instance so it cannot overwrite text
+    var parent = subtitle.parentNode;
+    if (parent) {
+      parent.querySelectorAll('.typed-cursor').forEach(function (c) { c.remove(); });
+      var fresh = document.createElement('span');
+      fresh.id = 'subtitle';
+      fresh.setAttribute('data-typed-text', targetText);
+      fresh.setAttribute('data-jojo-banner', '1');
+      parent.replaceChild(fresh, subtitle);
+      subtitle = fresh;
+    }
+
+    if (typeof window.Typed === 'function') {
+      var cfg = (window.CONFIG && window.CONFIG.typing) || {};
+      activeTyped = new window.Typed('#subtitle', {
+        strings: ['  ', targetText],
+        cursorChar: cfg.cursorChar || '_',
+        typeSpeed: cfg.typeSpeed || 70,
+        loop: false
+      });
+    } else {
+      subtitle.textContent = targetText;
+    }
+  }
+
   function applyLanguage(lang) {
     currentLang = lang === 'zh' ? 'zh' : 'en';
     document.documentElement.setAttribute('data-jojo-lang', currentLang);
@@ -152,6 +198,7 @@
     });
 
     updateNavbar(currentLang);
+    updateBannerSubtitle(currentLang);
     updateArticlesStatus();
   }
 
